@@ -36,4 +36,9 @@ resource "aws_instance" "app" {
   tags = {
     Name = "nursing-app-server"
   }
+}iam_instance_profile = aws_iam_instance_profile.ssm_profile.name
+
+tags = {
+  Name       = "nursing-app-server"
+  PatchGroup = "nursing-servers"
 }
